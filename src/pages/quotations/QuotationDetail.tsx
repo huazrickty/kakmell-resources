@@ -187,8 +187,7 @@ export default function QuotationDetail() {
               </p>
             </div>
             <div className="sm:text-right shrink-0">
-              <p className="text-xl font-bold text-ink leading-none mb-0.5 tracking-tight">SEBUT HARGA</p>
-              <p className="text-[10px] text-ink-soft uppercase tracking-widest mb-3">Quotation</p>
+              <p className="text-xl font-bold text-ink leading-none mb-3 tracking-tight">QUOTATION</p>
               <div className="space-y-1 text-xs">
                 <div className="flex sm:justify-end gap-2">
                   <span className="text-ink-soft">{t('quotation.quotationDate')}:</span>
@@ -269,7 +268,7 @@ export default function QuotationDetail() {
               )}
               <div className="h-px bg-line" />
               <div className="flex items-center justify-between pt-0.5">
-                <span className="font-bold text-ink whitespace-nowrap">JUMLAH / TOTAL:</span>
+                <span className="font-bold text-ink whitespace-nowrap">TOTAL:</span>
                 <span className="font-bold text-xl text-ink tabular-nums">{fmtRM(q.total)}</span>
               </div>
             </div>
@@ -283,10 +282,10 @@ export default function QuotationDetail() {
             </div>
           )}
           <div className="border-t border-line pt-4 space-y-1">
-            <p className="text-xs font-bold text-ink">Sah sehingga {fmtDateDMY(validDate)}</p>
+            <p className="text-xs font-bold text-ink">Valid until {fmtDateDMY(validDate)}</p>
             <p className="text-xs text-ink-soft leading-relaxed">
-              Harga tertakluk pada perubahan tanpa notis.<br />
-              Sebut harga ini bukan invois.
+              Prices are subject to change without notice.<br />
+              This quotation is not an invoice.
             </p>
           </div>
         </div>

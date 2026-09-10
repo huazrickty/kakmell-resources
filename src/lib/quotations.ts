@@ -92,7 +92,7 @@ export interface InvoicePrefill {
 
 /**
  * Pure mapping quote → invoice form prefill. A discount > 0 becomes an extra
- * line "Diskaun (QUO-…)" qty 1 with a negative unit price, so the invoice
+ * line "Discount (QUO-…)" qty 1 with a negative unit price, so the invoice
  * never bills more than the customer accepted.
  */
 export function quoteToInvoicePayload(q: QuotationDoc): InvoicePrefill {
@@ -101,7 +101,7 @@ export function quoteToInvoicePayload(q: QuotationDoc): InvoicePrefill {
   if (discount > 0) {
     items.push({
       id: `q-discount-${q.id}`,
-      description: `Diskaun (${q.quotation_no})`,
+      description: `Discount (${q.quotation_no})`,
       qty: '1',
       unit_price: fmtUnitPriceInput(-discount),
     })

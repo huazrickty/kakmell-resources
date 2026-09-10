@@ -74,7 +74,7 @@ describe('quoteToInvoicePayload', () => {
     expect(p.search).toBe('?eventId=ev1&quotationId=q1')
     expect(p.items).toHaveLength(3)
     expect(p.items[0]).toMatchObject({ description: 'Katering — Elham Hall — 600 pax', qty: '600', unit_price: '10.50' })
-    expect(p.items[2]).toMatchObject({ description: 'Diskaun (QUO-2026-001)', qty: '1', unit_price: '-50' })
+    expect(p.items[2]).toMatchObject({ description: 'Discount (QUO-2026-001)', qty: '1', unit_price: '-50' })
     // invoice subtotal from the prefilled rows equals the quote total (discount never dropped)
     expect(p.items.reduce((s, li) => s + itemTotal(li), 0)).toBe(base.total)
   })

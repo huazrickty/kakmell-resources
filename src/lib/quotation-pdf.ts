@@ -25,7 +25,7 @@ const FOOTER_Y    = 250
 const SIGN_Y      = 268
 
 /**
- * Quotation (Sebut Harga) PDF. Full breakdown, customer block from the
+ * Quotation PDF (English-only). Full breakdown, customer block from the
  * document, NO bank details, NO staff-wage deduction. Multi-page safe.
  */
 export async function generateQuotationPDF(
@@ -47,13 +47,11 @@ export async function generateQuotationPDF(
 
   let ry = M + 2
   bold(14); pdf.setTextColor(...COLOR.ink)
-  pdf.text('SEBUT HARGA', W - M, ry, { align: 'right' }); ry += 5
-  reg(8); pdf.setTextColor(...COLOR.grayLight)
-  pdf.text('QUOTATION', W - M, ry, { align: 'right' }); ry += 5.5
+  pdf.text('QUOTATION', W - M, ry, { align: 'right' }); ry += 7.5
   reg(7.5); pdf.setTextColor(...COLOR.gray)
-  pdf.text(`Tarikh: ${fmtDateDMY(qDate)}`, W - M, ry, { align: 'right' }); ry += 4
-  pdf.text(`No.: ${q.quotation_no}`, W - M, ry, { align: 'right' }); ry += 4
-  pdf.text(`Sah sehingga: ${fmtDateDMY(valid)}`, W - M, ry, { align: 'right' })
+  pdf.text(`Date: ${fmtDateDMY(qDate)}`, W - M, ry, { align: 'right' }); ry += 4
+  pdf.text(`Quotation #: ${q.quotation_no}`, W - M, ry, { align: 'right' }); ry += 4
+  pdf.text(`Valid until: ${fmtDateDMY(valid)}`, W - M, ry, { align: 'right' })
   y = Math.max(y, ry) + 6
 
   pdf.setDrawColor(...COLOR.brandRed); pdf.setLineWidth(0.71)
@@ -61,7 +59,7 @@ export async function generateQuotationPDF(
 
   // ── Customer block ───────────────────────────────────────────────────────
   reg(7); pdf.setTextColor(...COLOR.grayLight)
-  pdf.text('KEPADA / TO:', M, y); y += 4.5
+  pdf.text('TO:', M, y); y += 4.5
   bold(9); pdf.setTextColor(...COLOR.ink)
   pdf.text(q.customer.name, M, y); y += 4.5
   reg(7.5); pdf.setTextColor(...COLOR.gray)
@@ -72,7 +70,7 @@ export async function generateQuotationPDF(
     }
   }
   if (q.event_name) {
-    pdf.text(`Acara: ${q.event_name}${q.pax ? ` — ${q.pax} pax` : ''}`, M, y); y += 4
+    pdf.text(`Event: ${q.event_name}${q.pax ? ` — ${q.pax} pax` : ''}`, M, y); y += 4
   }
   y += 4
 
@@ -133,19 +131,19 @@ export async function generateQuotationPDF(
   reg(7.5); pdf.setTextColor(...COLOR.gray); pdf.text('SUBTOTAL:', TLX, y)
   pdf.setTextColor(...COLOR.ink); pdf.text(fmtRM(q.subtotal), TVX, y, { align: 'right' }); y += 5.5
   if (discount > 0) {
-    reg(7.5); pdf.setTextColor(...COLOR.gray); pdf.text('DISKAUN:', TLX, y)
+    reg(7.5); pdf.setTextColor(...COLOR.gray); pdf.text('DISCOUNT:', TLX, y)
     pdf.setTextColor(...COLOR.brandRed); pdf.text(`(${fmtRM(discount)})`, TVX, y, { align: 'right' }); y += 5.5
   }
   pdf.setDrawColor(...COLOR.lineDark); pdf.setLineWidth(0.3)
   pdf.line(TLX, y, TVX, y); y += 4.5
-  bold(9); pdf.setTextColor(...COLOR.ink); pdf.text('JUMLAH / TOTAL:', TLX, y)
+  bold(9); pdf.setTextColor(...COLOR.ink); pdf.text('TOTAL:', TLX, y)
   bold(11); pdf.setTextColor(...COLOR.brandRed); pdf.text(fmtRM(q.total), TVX, y, { align: 'right' })
   y += 6
 
   // ── Notes ────────────────────────────────────────────────────────────────
   if (notesLines.length) {
     y += 2
-    bold(7.5); pdf.setTextColor(...COLOR.ink); pdf.text('Catatan:', M, y); y += 4
+    bold(7.5); pdf.setTextColor(...COLOR.ink); pdf.text('Notes:', M, y); y += 4
     reg(7.5); pdf.setTextColor(...COLOR.gray)
     for (const ln of notesLines) { pdf.text(ln, M, y); y += 4 }
   }
@@ -154,9 +152,9 @@ export async function generateQuotationPDF(
   drawFooterNote(pdf, {
     y: FOOTER_Y, x: M, right: W - M,
     lines: [
-      { text: `Sah sehingga ${fmtDateDMY(valid)}`,           bold: true, size: 8,   gapAfter: 4.5 },
-      { text: 'Harga tertakluk pada perubahan tanpa notis.',            size: 7.5, gapAfter: 4.5 },
-      { text: 'Sebut harga ini bukan invois.',                           size: 7.5, gapAfter: 0   },
+      { text: `Valid until ${fmtDateDMY(valid)}`,            bold: true, size: 8,   gapAfter: 4.5 },
+      { text: 'Prices are subject to change without notice.',           size: 7.5, gapAfter: 4.5 },
+      { text: 'This quotation is not an invoice.',                       size: 7.5, gapAfter: 0   },
     ],
   })
 
@@ -165,11 +163,11 @@ export async function generateQuotationPDF(
   pdf.line(M, SIGN_Y + 8, M + half - 8, SIGN_Y + 8)
   pdf.line(M + half + 8, SIGN_Y + 8, W - M, SIGN_Y + 8)
   reg(7); pdf.setTextColor(...COLOR.gray)
-  pdf.text('Disediakan oleh:', M, SIGN_Y)
-  pdf.text('Diterima oleh:', M + half + 8, SIGN_Y)
+  pdf.text('Prepared by:', M, SIGN_Y)
+  pdf.text('Accepted by:', M + half + 8, SIGN_Y)
   reg(6.5); pdf.setTextColor(...COLOR.grayLight)
   pdf.text(COMPANY.name, M, SIGN_Y + 12)
-  pdf.text('Nama / Tarikh', M + half + 8, SIGN_Y + 12)
+  pdf.text('Name / Date', M + half + 8, SIGN_Y + 12)
 
   // ── Page labels on every page ─────────────────────────────────────────────
   const pages = pdf.getNumberOfPages()
