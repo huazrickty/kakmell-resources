@@ -235,8 +235,8 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
         action: 'quotation_created',
         category: 'quotation',
         description: initial.revisionOf
-          ? `Sebut harga ${quotationNo} (revisi ${initial.revisionOfNo}) dicipta untuk ${customer.name}`
-          : `Sebut harga ${quotationNo} dicipta untuk ${customer.name}`,
+          ? `Quotation ${quotationNo} (revision of ${initial.revisionOfNo}) created for ${customer.name}`
+          : `Quotation ${quotationNo} created for ${customer.name}`,
         entity_id: docRef.id,
         entity_name: quotationNo,
         performed_by: user.uid,
@@ -246,7 +246,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
       navigate(`/quotations/${docRef.id}`)
     } catch (err) {
       console.error(err)
-      toast.error(t('common.error'))
+      toast.error(t('quotation.error'))
       setSaving(false)
     }
   }
@@ -289,18 +289,18 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className={label}>{t('quotation.customerPhone')} <span className="text-ink-soft/50 font-normal normal-case">{t('invoice.optional')}</span></label>
+            <label className={label}>{t('quotation.customerPhone')} <span className="text-ink-soft/50 font-normal normal-case">{t('quotation.optional')}</span></label>
             <Input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} inputMode="tel" />
           </div>
           {!initial.eventId && (
             <div>
-              <label className={label}>{t('quotation.pax')} <span className="text-ink-soft/50 font-normal normal-case">{t('invoice.optional')}</span></label>
+              <label className={label}>{t('quotation.pax')} <span className="text-ink-soft/50 font-normal normal-case">{t('quotation.optional')}</span></label>
               <Input type="number" value={pax} onChange={e => setPax(e.target.value)} inputMode="numeric" />
             </div>
           )}
         </div>
         <div>
-          <label className={label}>{t('quotation.customerAddress')} <span className="text-ink-soft/50 font-normal normal-case">{t('invoice.optional')}</span></label>
+          <label className={label}>{t('quotation.customerAddress')} <span className="text-ink-soft/50 font-normal normal-case">{t('quotation.optional')}</span></label>
           <Textarea rows={2} value={customerAddress} onChange={e => setCustomerAddress(e.target.value)} />
         </div>
       </div>
@@ -330,7 +330,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
       {/* Discount + notes */}
       <div className="bg-surface rounded-xl border border-line shadow-sm px-4 py-4 mb-4 space-y-3">
         <div className="flex items-center justify-between gap-3">
-          <span className="text-sm text-ink-soft">{t('quotation.discount')} <span className="text-ink-soft/50">{t('invoice.optional')}</span></span>
+          <span className="text-sm text-ink-soft">{t('quotation.discount')} <span className="text-ink-soft/50">{t('quotation.optional')}</span></span>
           <div className="flex items-center gap-2 shrink-0">
             <span className="text-sm text-ink-soft">RM</span>
             <input
@@ -345,7 +345,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
           </div>
         </div>
         <div>
-          <label className={label}>{t('quotation.notes')} <span className="text-ink-soft/50 font-normal normal-case">{t('invoice.optional')}</span></label>
+          <label className={label}>{t('quotation.notes')} <span className="text-ink-soft/50 font-normal normal-case">{t('quotation.optional')}</span></label>
           <Textarea rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder={t('quotation.notesPlaceholder')} />
         </div>
       </div>
@@ -354,7 +354,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
       <div className="bg-surface rounded-xl border border-line shadow-sm px-4 py-4 mb-6">
         <div className="space-y-2 max-w-xs ml-auto">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-ink-soft">{t('invoice.subtotal')}</span>
+            <span className="text-ink-soft">{t('quotation.subtotal')}</span>
             <span className="font-semibold text-ink tabular-nums">{fmtRM(totals.subtotal)}</span>
           </div>
           {totals.discount > 0 && (
@@ -365,7 +365,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
           )}
           <div className="h-px bg-ink/5" />
           <div className="flex items-center justify-between">
-            <span className="font-bold text-ink text-base">{t('invoice.totalLabel')}</span>
+            <span className="font-bold text-ink text-base">{t('quotation.totalLabel')}</span>
             <span className="font-black text-xl text-ink tabular-nums">{fmtRM(totals.total)}</span>
           </div>
         </div>
@@ -374,7 +374,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
       {/* Sticky action bar */}
       <div className="fixed md:sticky left-0 right-0 md:left-auto md:right-auto bottom-[calc(4rem+env(safe-area-inset-bottom))] md:bottom-0 bg-bg/95 backdrop-blur border-t border-line px-4 py-3 md:mt-6 md:-mx-6 md:px-6 z-40">
         <div className="max-w-3xl mx-auto flex gap-2">
-          <Button variant="ghost" onClick={() => navigate(-1)}>{t('common.cancel')}</Button>
+          <Button variant="ghost" onClick={() => navigate(-1)}>{t('quotation.cancel')}</Button>
           <Button variant="secondary" className="flex-1" disabled={saving} onClick={() => save(false)}>
             <Save size={15} />
             {t('quotation.saveDraft')}

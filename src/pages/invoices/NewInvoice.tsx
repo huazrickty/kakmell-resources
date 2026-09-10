@@ -121,7 +121,7 @@ export default function NewInvoice() {
         logActivity({
           action: 'quotation_converted',
           category: 'quotation',
-          description: `Sebut harga ${quotation.quotation_no} ditukar ke invois ${invoiceNo}`,
+          description: `Quotation ${quotation.quotation_no} converted to invoice ${invoiceNo}`,
           entity_id: quotationId,
           entity_name: quotation.quotation_no,
           performed_by: user!.uid,

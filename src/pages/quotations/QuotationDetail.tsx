@@ -43,7 +43,7 @@ export default function QuotationDetail() {
       logActivity({
         action: 'quotation_status_changed',
         category: 'quotation',
-        description: `Status sebut harga ${quotation.quotation_no} ditukar ke '${status}'`,
+        description: `Quotation ${quotation.quotation_no} status changed to '${status}'`,
         entity_id: id,
         entity_name: quotation.quotation_no,
         performed_by: user?.uid ?? '',
@@ -51,7 +51,7 @@ export default function QuotationDetail() {
       })
       toast.success(t('quotation.toast.statusUpdated'))
     } catch {
-      toast.error(t('common.error'))
+      toast.error(t('quotation.error'))
     } finally {
       setBusy(false)
     }
@@ -69,7 +69,7 @@ export default function QuotationDetail() {
       logActivity({
         action: 'quotation_deleted',
         category: 'quotation',
-        description: `Sebut harga dipadam: ${quotation.quotation_no}`,
+        description: `Quotation deleted: ${quotation.quotation_no}`,
         entity_id: id,
         entity_name: quotation.quotation_no,
         performed_by: user?.uid ?? '',
@@ -78,7 +78,7 @@ export default function QuotationDetail() {
       toast.success(t('quotation.toast.deleted'))
       navigate('/quotations')
     } catch {
-      toast.error(t('common.error'))
+      toast.error(t('quotation.error'))
       setDeleting(false)
     }
   }
@@ -142,7 +142,7 @@ export default function QuotationDetail() {
           <button
             onClick={() => { setActionsOpen(true); setDeleteConfirm(false) }}
             className="h-11 w-11 flex items-center justify-center rounded-lg text-ink-soft hover:text-ink hover:bg-ink/5 transition-colors"
-            aria-label={t('common.actions')}
+            aria-label={t('quotation.actions')}
           >
             <MoreHorizontal size={20} />
           </button>
@@ -232,11 +232,11 @@ export default function QuotationDetail() {
             <table className="w-full text-sm" style={{ minWidth: '480px' }}>
               <thead>
                 <tr className="bg-ink text-white">
-                  <th className="text-left text-xs font-bold tracking-wide py-2.5 px-3 w-10 rounded-tl-lg">{t('invoice.item')}</th>
-                  <th className="text-left text-xs font-bold tracking-wide py-2.5 px-3">{t('invoice.description')}</th>
-                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-14">{t('invoice.qty')}</th>
-                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-28">{t('invoice.unitPrice')}</th>
-                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-28 rounded-tr-lg">{t('invoice.total')}</th>
+                  <th className="text-left text-xs font-bold tracking-wide py-2.5 px-3 w-10 rounded-tl-lg">{t('quotation.item')}</th>
+                  <th className="text-left text-xs font-bold tracking-wide py-2.5 px-3">{t('quotation.description')}</th>
+                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-14">{t('quotation.qty')}</th>
+                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-28">{t('quotation.unitPrice')}</th>
+                  <th className="text-right text-xs font-bold tracking-wide py-2.5 px-3 w-28 rounded-tr-lg">{t('quotation.total')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -364,10 +364,10 @@ export default function QuotationDetail() {
           <div className="space-y-3 pb-2">
             <p className="text-sm text-ink-soft">{t('quotation.deleteConfirmText')}</p>
             <div className="flex gap-3">
-              <Button variant="ghost" className="flex-1" onClick={() => setDeleteConfirm(false)}>{t('common.cancel')}</Button>
+              <Button variant="ghost" className="flex-1" onClick={() => setDeleteConfirm(false)}>{t('quotation.cancel')}</Button>
               <Button variant="destructive" className="flex-1" disabled={deleting} onClick={handleDelete}>
                 <Trash2 size={15} />
-                {deleting ? '...' : t('common.deleteConfirmAction')}
+                {deleting ? '...' : t('quotation.deleteConfirmAction')}
               </Button>
             </div>
           </div>

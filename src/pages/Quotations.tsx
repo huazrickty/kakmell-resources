@@ -73,7 +73,7 @@ export default function Quotations() {
       logActivity({
         action: 'quotation_deleted',
         category: 'quotation',
-        description: `Sebut harga dipadam: ${q.quotation_no}`,
+        description: `Quotation deleted: ${q.quotation_no}`,
         entity_id: q.id,
         entity_name: q.quotation_no,
         performed_by: user?.uid ?? '',
@@ -82,7 +82,7 @@ export default function Quotations() {
       toast.success(t('quotation.toast.deleted'))
       setConfirmDeleteId(null)
     } catch {
-      toast.error(t('common.error'))
+      toast.error(t('quotation.error'))
     } finally {
       setDeleting(false)
     }
@@ -160,25 +160,25 @@ export default function Quotations() {
             value={filter}
             onChange={setFilter}
             options={[
-              { value: 'all',   label: t('invoice.filterAll') },
-              { value: 'week',  label: t('invoice.filterWeek') },
-              { value: 'month', label: t('invoice.filterMonth') },
-              { value: 'year',  label: t('invoice.filterYear') },
-              { value: 'range', label: t('invoice.filterRange') },
+              { value: 'all',   label: t('quotation.filterAll') },
+              { value: 'week',  label: t('quotation.filterWeek') },
+              { value: 'month', label: t('quotation.filterMonth') },
+              { value: 'year',  label: t('quotation.filterYear') },
+              { value: 'range', label: t('quotation.filterRange') },
             ]}
           />
           {filter === 'range' && (
             <div className="flex flex-wrap items-end gap-2">
               <div className="flex-1 min-w-[130px]">
-                <p className="text-xs text-ink-soft mb-1">{t('invoice.filterFrom')}</p>
+                <p className="text-xs text-ink-soft mb-1">{t('quotation.filterFrom')}</p>
                 <Input type="date" value={rangeFrom} onChange={e => setRangeFrom(e.target.value)} />
               </div>
               <div className="flex-1 min-w-[130px]">
-                <p className="text-xs text-ink-soft mb-1">{t('invoice.filterTo')}</p>
+                <p className="text-xs text-ink-soft mb-1">{t('quotation.filterTo')}</p>
                 <Input type="date" value={rangeTo} min={rangeFrom} onChange={e => setRangeTo(e.target.value)} />
               </div>
               <Button variant="secondary" disabled={!rangeFrom || !rangeTo} onClick={applyRange}>
-                {t('invoice.filterApply')}
+                {t('quotation.filterApply')}
               </Button>
             </div>
           )}
@@ -253,10 +253,10 @@ export default function Quotations() {
         <div className="space-y-3 pb-2">
           <p className="text-sm text-ink-soft">{t('quotation.deleteConfirmText')}</p>
           <div className="flex gap-3">
-            <Button variant="ghost" className="flex-1" onClick={() => setConfirmDeleteId(null)}>{t('common.cancel')}</Button>
+            <Button variant="ghost" className="flex-1" onClick={() => setConfirmDeleteId(null)}>{t('quotation.cancel')}</Button>
             <Button variant="destructive" className="flex-1" disabled={deleting} onClick={() => deleteTarget && handleDelete(deleteTarget)}>
               <Trash2 size={15} />
-              {deleting ? '...' : t('common.deleteConfirmAction')}
+              {deleting ? '...' : t('quotation.deleteConfirmAction')}
             </Button>
           </div>
         </div>

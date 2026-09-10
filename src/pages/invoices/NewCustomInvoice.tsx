@@ -117,7 +117,7 @@ function CustomInvoiceForm({ initial }: { initial: CustomInvoiceInitial }) {
         logActivity({
           action: 'quotation_converted',
           category: 'quotation',
-          description: `Sebut harga ${fromQuote.quotation_no} ditukar ke invois ${invoiceNo}`,
+          description: `Quotation ${fromQuote.quotation_no} converted to invoice ${invoiceNo}`,
           entity_id: fromQuote.id,
           entity_name: fromQuote.quotation_no,
           performed_by: user!.uid,
