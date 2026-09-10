@@ -1,5 +1,6 @@
 import { Trash2, Plus } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import type { StringKey } from '@/lib/i18n'
 import { fmtRM } from '@/lib/invoice-pdf'
 import { cn } from '@/lib/utils'
 import { itemTotal, type FormItem } from '@/hooks/useLineItems'
@@ -13,6 +14,8 @@ export interface LineItemsEditorProps {
   canRemove: boolean
   /** 'row' = full-width ghost row (event invoice); 'compact' = small inline link (custom invoice) */
   addButtonVariant: 'row' | 'compact'
+  /** i18n namespace for the table labels — 'quotation' is English-only in both languages */
+  labelPrefix?: 'invoice' | 'quotation'
 }
 
 const GRID = { gridTemplateColumns: '24px 1fr 72px 96px 28px' }
@@ -22,17 +25,18 @@ const GRID = { gridTemplateColumns: '24px 1fr 72px 96px 28px' }
  * verbatim from NewInvoice / NewCustomInvoice; per-row behaviour is driven by
  * the optional FormItem flags (protected / toggled / toggleable / qtyLocked).
  */
-export function LineItemsEditor({ items, onUpdate, onRemove, onAdd, canRemove, addButtonVariant }: LineItemsEditorProps) {
+export function LineItemsEditor({ items, onUpdate, onRemove, onAdd, canRemove, addButtonVariant, labelPrefix = 'invoice' }: LineItemsEditorProps) {
   const { t } = useLanguage()
+  const L = (k: 'description' | 'qty' | 'unitPrice' | 'itemPlaceholder' | 'addItem') => t(`${labelPrefix}.${k}` as StringKey)
 
   return (
     <div className="bg-surface rounded-xl border border-line shadow-sm overflow-hidden mb-4">
       {/* Table header */}
       <div className="grid items-center bg-ink/[0.03] border-b border-line px-4 py-2.5" style={GRID}>
         <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest">#</span>
-        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest">{t('invoice.description')}</span>
-        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest text-right">{t('invoice.qty')}</span>
-        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest text-right pr-2">{t('invoice.unitPrice')}</span>
+        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest">{L('description')}</span>
+        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest text-right">{L('qty')}</span>
+        <span className="text-[10px] font-bold text-ink-soft uppercase tracking-widest text-right pr-2">{L('unitPrice')}</span>
         <span />
       </div>
 
@@ -81,7 +85,7 @@ export function LineItemsEditor({ items, onUpdate, onRemove, onAdd, canRemove, a
                 value={li.description}
                 onChange={(e) => onUpdate(li.id, 'description', e.target.value)}
                 disabled={!!li.protected}
-                placeholder={t('invoice.itemPlaceholder')}
+                placeholder={L('itemPlaceholder')}
                 className="text-sm text-ink py-1 px-1.5 rounded border border-transparent focus:border-line focus:outline-none disabled:bg-transparent disabled:cursor-default w-full"
               />
 
@@ -135,7 +139,7 @@ export function LineItemsEditor({ items, onUpdate, onRemove, onAdd, canRemove, a
           className="flex w-full items-center justify-center gap-1.5 min-h-12 border-t border-line text-sm font-semibold text-ink-soft hover:text-ink hover:bg-ink/[0.02] transition-colors"
         >
           <Plus size={14} />
-          {t('invoice.addItem')}
+          {L('addItem')}
         </button>
       ) : (
         <div className="px-4 py-3 border-t border-line">
@@ -144,7 +148,7 @@ export function LineItemsEditor({ items, onUpdate, onRemove, onAdd, canRemove, a
             className="flex items-center gap-1.5 text-xs font-semibold text-ink hover:text-ink transition-colors"
           >
             <Plus size={13} />
-            {t('invoice.addItem')}
+            {L('addItem')}
           </button>
         </div>
       )}

@@ -327,6 +327,8 @@ const strings = {
     'quotation.actions': 'Actions',
     'quotation.error': 'Error. Try again.',
     'quotation.deleteConfirmAction': 'Yes, Delete',
+    'quotation.itemPlaceholder': 'Item description',
+    'quotation.addItem': 'Add Item',
     // ── Menu types ────────────────────────────────────────────────────────
     'menuType.kahwin': 'Lauk Kahwin',
     'menuType.ala_kampung': 'Lauk Ala Kampung',
@@ -791,6 +793,8 @@ const strings = {
     'quotation.actions': 'Actions',
     'quotation.error': 'Error. Try again.',
     'quotation.deleteConfirmAction': 'Yes, Delete',
+    'quotation.itemPlaceholder': 'Item description',
+    'quotation.addItem': 'Add Item',
     // ── Menu types ────────────────────────────────────────────────────────
     'menuType.kahwin': 'Lauk Kahwin',
     'menuType.ala_kampung': 'Lauk Ala Kampung',

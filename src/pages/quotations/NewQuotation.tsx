@@ -319,6 +319,7 @@ function QuotationForm({ initial }: { initial: FormInitial }) {
 
       {/* Line items */}
       <LineItemsEditor
+        labelPrefix="quotation"
         items={items}
         onUpdate={updateItem}
         onRemove={removeItem}
