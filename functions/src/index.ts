@@ -153,3 +153,86 @@ export const cleanupOldTaskAssignmentsManual = onCall(async (request) => {
 
   return await runTaskCleanup();
 });
+
+// ── autoSettleDraftInvoices ───────────────────────────────────────────────────
+// Business rule (Nov 2026): ZB Group always pays, so a DRAFT invoice is treated
+// as settled 5 days after its invoice_date (fallback: created_at). Flips
+// status draft → paid, stamps paid_at + auto_settled, and writes activity_log.
+// 'sent' invoices are left alone — only drafts are auto-settled.
+
+const AUTO_SETTLE_DAYS = 5;
+
+interface SettleSummary {
+  scanned: number;
+  settled: number;
+  skippedTooRecent: number;
+  errors: number;
+}
+
+function toMillis(v: unknown): number | null {
+  if (v && typeof (v as { toMillis?: unknown }).toMillis === "function") {
+    return (v as { toMillis: () => number }).toMillis();
+  }
+  return null;
+}
+
+async function runAutoSettle(): Promise<SettleSummary> {
+  const cutoff = Date.now() - AUTO_SETTLE_DAYS * 86_400_000;
+  const summary: SettleSummary = { scanned: 0, settled: 0, skippedTooRecent: 0, errors: 0 };
+
+  // Equality-only query → no composite index needed; date filter done in code.
+  const snap = await db.collection("invoices").where("status", "==", "draft").get();
+  summary.scanned = snap.size;
+
+  for (const d of snap.docs) {
+    const data = d.data();
+    const baseMs = toMillis(data.invoice_date) ?? toMillis(data.created_at);
+    if (baseMs === null || baseMs > cutoff) {
+      summary.skippedTooRecent++;
+      continue;
+    }
+    try {
+      const batch = db.batch();
+      batch.update(d.ref, {
+        status: "paid",
+        paid_at: FieldValue.serverTimestamp(),
+        auto_settled: true,
+      });
+      batch.set(db.collection("activity_log").doc(), {
+        action: "invoice_status_changed",
+        category: "invoice",
+        description: `Status invois ${data.invoice_no ?? ""} ditukar ke 'paid' (auto-settle ${AUTO_SETTLE_DAYS} hari)`,
+        entity_id: d.id,
+        entity_name: data.invoice_no ?? "",
+        performed_by: "system",
+        performed_by_name: "Sistem (auto-settle)",
+        timestamp: FieldValue.serverTimestamp(),
+      });
+      await batch.commit();
+      summary.settled++;
+    } catch (err) {
+      summary.errors++;
+      logger.error(`Auto-settle failed for invoice ${d.id}`, err);
+    }
+  }
+
+  logger.info("Auto-settle summary", summary);
+  return summary;
+}
+
+export const autoSettleDraftInvoices = onSchedule(
+  { schedule: "every day 02:00", timeZone: "Asia/Kuala_Lumpur" },
+  async () => {
+    await runAutoSettle();
+  }
+);
+
+// Manual trigger (admin only) — same rule, on demand.
+export const autoSettleDraftInvoicesManual = onCall(async (request) => {
+  if (!request.auth) {
+    throw new HttpsError("unauthenticated", "Authentication required.");
+  }
+  await assertAdmin(request.auth.uid);
+
+  return await runAutoSettle();
+});

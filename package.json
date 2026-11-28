@@ -16,6 +16,7 @@
     "migrate:menutypes": "tsx scripts/migrateMenuTypes.ts",
     "seed:historical": "tsx scripts/run-seed-historical.ts",
     "seed:counters": "tsx scripts/seed-counters.ts",
+    "settle:drafts": "tsx scripts/settle-draft-invoices.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "fix:aisyah": "tsx scripts/fix-aisyah-acar.ts",

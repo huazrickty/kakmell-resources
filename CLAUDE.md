@@ -112,6 +112,8 @@ subtotal: number
 gaji_pekerja: number        // stored as positive, displayed as deduction
 total: number
 status: string              // draft | sent | paid
+paid_at?: timestamp         // set by auto-settle / bulk settle
+auto_settled?: boolean      // true when flipped to paid by the system, not by a person
 created_at: timestamp
 ```
 
@@ -159,6 +161,11 @@ Gaps are expected (burned numbers are never reused). Seed/repair with `pnpm seed
 
 ### cleanupOldTaskAssignments (onSchedule, daily 03:00 MYT) + cleanupOldTaskAssignmentsManual (onCall, admin)
 - Deletes `daily_assignments/{date}` older than 30 days and the matching `task-photos/{date}/` Storage objects
+
+### autoSettleDraftInvoices (onSchedule, daily 02:00 MYT) + autoSettleDraftInvoicesManual (onCall, admin)
+- Invoices with `status: 'draft'` whose `invoice_date` (fallback `created_at`) is ≥ 5 days old → `status: 'paid'`, `paid_at`, `auto_settled: true`
+- Writes an `activity_log` entry (`performed_by: 'system'`). `sent` invoices are NOT touched.
+- One-off bulk version (all drafts, no age check): `pnpm settle:drafts` (dry-run) / `--write`
 
 Note: all PDFs (invoice, quotation, weekly export, calibration form) are generated **client-side** with jsPDF.
 The former `createInvoice` / `updateInvoiceStatus` / `generateWeeklyExportData` callables were removed (never called by the client).
